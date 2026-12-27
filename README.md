@@ -26,6 +26,8 @@ Brand details used throughout the site:
 - **Tagline:** Live Healthy... Live Better...
 - **Email:** Services@livmedic.in
 - **Phone:** +91 96289 76128
+- **Official WhatsApp:** +91 96289 76128
+- **Office:** Building No. 99, Level 2, SB Business Park, Bijhawat, Jaunpur, Uttar Pradesh 222125
 - **Delivery areas:** Prayagraj, Pratapgarh, Sultanpur, Jaunpur, Varanasi, and Mirzapur
 
 ## Pages and sections
@@ -161,7 +163,9 @@ Edit the section markup in `index.html`. If a new homepage view should update th
 The site currently presents service coverage in Prayagraj, Pratapgarh, Sultanpur, Jaunpur, Varanasi, and Mirzapur. Visitors are asked to contact LivMedic to confirm product availability and delivery to their area.
 
 - Phone: [+91 96289 76128](tel:+919628976128)
+- WhatsApp: [+91 96289 76128](https://wa.me/919628976128)
 - Email: [Services@livmedic.in](mailto:Services@livmedic.in)
+- Office: [Building No. 99, Level 2, SB Business Park, Bijhawat, Jaunpur, Uttar Pradesh 222125](https://www.google.com/maps/search/?api=1&query=Building+No.+99%2C+Level+2%2C+SB+Business+Park%2C+Bijhawat%2C+Jaunpur%2C+Uttar+Pradesh+222125)
 
 ## Search visibility and indexing
 
