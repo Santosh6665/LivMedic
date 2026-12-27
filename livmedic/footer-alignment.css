@@ -1,0 +1,6 @@
+/* Keep the redesigned footer grid above the legacy, flat-footer selectors. */
+.site-footer>.footer-main{display:grid;grid-template-columns:1.05fr .8fr 1.5fr 1.15fr;align-items:start;gap:32px;font-size:initial}
+.site-footer>.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:8px}
+.site-footer>.footer-bottom>span{border:0;padding:0}
+@media(max-width:900px){.site-footer>.footer-main{grid-template-columns:1fr 1fr;gap:24px 36px}}
+@media(max-width:620px){.site-footer>.footer-main{padding:25px 7% 20px;grid-template-columns:1fr 1fr;gap:22px 15px}.site-footer>.footer-bottom{padding:11px 7% 14px;display:grid;gap:5px}.site-footer>.footer-bottom>span:last-child{text-align:left}}

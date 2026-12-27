@@ -1,0 +1,70 @@
+/* Quiet, decorative motion. No animation communicates stock or delivery status. */
+.hero-bottom{height:42px;padding-left:7%;padding-right:7%;gap:15px;justify-content:flex-start}
+.ticker-live{display:flex;align-items:center;gap:8px;flex:0 0 auto;color:#3e6d7d;font-size:8px;font-weight:800;letter-spacing:.12em;white-space:nowrap}
+.ticker-live-dot{width:6px;height:6px;flex:0 0 6px}
+.ticker-window{flex:1;min-width:0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.ticker-track{display:flex;width:max-content;align-items:center}
+.ticker-group{display:flex;align-items:center;gap:18px;flex:0 0 auto;padding-right:18px}
+.ticker-item{position:relative;display:inline-flex;align-items:center;gap:8px;padding:5px 0;color:#375b73;font-size:9px;font-weight:650;letter-spacing:.01em;white-space:nowrap;transition:color .2s}
+.ticker-item:before{content:"";width:4px;height:4px;border-radius:50%;background:#20aa4b;box-shadow:0 0 0 3px #20aa4b12}
+.ticker-item:hover,.ticker-item:focus-visible{color:#087da0}
+.ticker-item:focus-visible{outline:2px solid #087da0;outline-offset:3px;border-radius:2px}
+@media (prefers-reduced-motion: no-preference) {
+  .ticker-track{animation:productTicker 48s linear infinite}
+  .ticker-item:before{animation:tickerBeacon 1.8s ease-in-out infinite}
+  .ticker-item:nth-child(4n+2):before{animation-delay:.3s}
+  .ticker-item:nth-child(4n+3):before{animation-delay:.6s}
+  .ticker-item:nth-child(4n):before{animation-delay:.9s}
+  .live-dot{position:relative;isolation:isolate;animation:liveDotGlow 2.4s ease-in-out infinite}
+  .live-dot::after{content:"";position:absolute;z-index:-1;inset:-5px;border:1px solid #45cf733f;border-radius:50%;animation:liveDotRing 2.4s ease-out infinite}
+  .hero-visual .visual-photo{animation:heroPhotoDrift 7s ease-in-out infinite}
+  .orbit-one{animation:heroOrbitOne 18s ease-in-out infinite alternate}
+  .orbit-two{animation:heroOrbitTwo 22s ease-in-out infinite alternate}
+  .visual-glow{animation:heroGlow 5.2s ease-in-out infinite}
+  .float-card-top{animation:floatTop 5.5s ease-in-out infinite}
+  .float-card-bottom{animation:floatBottom 6.3s ease-in-out infinite}
+  .button-primary,.button-light{animation:buttonGlow 4.8s ease-in-out infinite}
+  .trust-item:nth-of-type(2) .trust-icon{animation:trustPulse 5.4s ease-in-out infinite}
+  .trust-item:nth-of-type(3) .trust-icon{animation:trustPulse 5.4s ease-in-out 1.1s infinite}
+  .trust-item:nth-of-type(4) .trust-icon{animation:trustPulse 5.4s ease-in-out 2.2s infinite}
+  .product-card{animation:cardArrive .48s cubic-bezier(.2,.7,.25,1) both}
+  .product-card:nth-child(4n+2){animation-delay:.045s}
+  .product-card:nth-child(4n+3){animation-delay:.09s}
+  .product-card:nth-child(4n){animation-delay:.135s}
+  .contact-option-icon{animation:contactIconGlow 4.2s ease-in-out infinite}
+  .contact-option:nth-child(2) .contact-option-icon{animation-delay:1.4s}
+  .detail-art-wrap:before{animation:detailGlow 5.5s ease-in-out infinite}
+  .usage-step{animation:stepArrive .45s ease-out both}
+  .usage-step:nth-child(2){animation-delay:.08s}
+  .usage-step:nth-child(3){animation-delay:.16s}
+}
+@keyframes liveDotGlow{0%,100%{box-shadow:0 0 0 3px #42cf631f}50%{box-shadow:0 0 0 5px #42cf6333}}
+@keyframes liveDotRing{0%{transform:scale(.55);opacity:.8}85%,100%{transform:scale(1.8);opacity:0}}
+@keyframes heroPhotoDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes heroOrbitOne{from{transform:rotate(-29deg)}to{transform:rotate(-24deg)}}
+@keyframes heroOrbitTwo{from{transform:rotate(48deg)}to{transform:rotate(53deg)}}
+@keyframes heroGlow{0%,100%{opacity:.72;transform:scale(.97)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes floatTop{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes floatBottom{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@keyframes buttonGlow{0%,100%{box-shadow:0 7px 17px #0751a21c}50%{box-shadow:0 8px 22px #18a83b2c}}
+@keyframes trustPulse{0%,78%,100%{transform:scale(1);box-shadow:0 0 0 0 #18a83b00}88%{transform:scale(1.055);box-shadow:0 0 0 5px #18a83b12}}
+@keyframes cardArrive{from{opacity:.72}to{opacity:1}}
+@keyframes contactIconGlow{0%,100%{box-shadow:0 0 0 0 #18a83b00}50%{box-shadow:0 0 0 4px #18a83b0d}}
+@keyframes detailGlow{0%,100%{opacity:.75;transform:scale(.97)}50%{opacity:1;transform:scale(1.03)}}
+@keyframes stepArrive{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes productTicker{to{transform:translateX(-50%)}}
+@keyframes tickerBeacon{0%,100%{opacity:.55;transform:scale(.8)}50%{opacity:1;transform:scale(1.35)}}
+@media(max-width:620px){
+  .hero-bottom{height:40px;padding-left:6%;padding-right:6%;gap:10px}
+  .ticker-live{font-size:7px;letter-spacing:.08em;gap:6px}
+  .ticker-group{gap:14px;padding-right:14px}
+  .ticker-item{font-size:8px;gap:6px}
+  .ticker-track{animation-duration:54s}
+}
+@media(prefers-reduced-motion:reduce){
+  .live-dot,.live-dot::after,.hero-visual .visual-photo,.orbit-one,.orbit-two,.visual-glow,.float-card-top,.float-card-bottom,.button-primary,.button-light,.trust-icon,.product-card,.contact-option-icon,.detail-art-wrap:before,.usage-step{animation:none!important}
+  .ticker-window{overflow-x:auto;mask-image:none;scrollbar-width:thin}
+  .ticker-track{width:max-content;transform:none;animation:none!important}
+  .ticker-item:before{animation:none!important}
+  .ticker-group[aria-hidden="true"]{display:none}
+}
