@@ -11,10 +11,26 @@ menuButton.addEventListener("click", () => {
 });
 
 if (!currentProduct) {
+  const canonical = document.createElement("link");
+  canonical.rel = "canonical";
+  canonical.href = "https://livmedic.in/";
+  document.head.append(canonical);
   detailRoot.innerHTML = `<section class="detail-not-found"><span class="eyebrow"><span class="eyebrow-mark">&#10035;</span> LIVMEDIC PRODUCT GUIDE</span><h1>Let's find your<br><span>care essential.</span></h1><p>That product link may have changed. Browse the LivMedic range to find what you need.</p><a class="button button-primary" href="index.html#products">Browse all products <span>&#8594;</span></a></section>`;
 } else {
   document.title = `${currentProduct.name} | LivMedic`;
-  document.querySelector('meta[name="description"]').content = `${currentProduct.name}: general product information, comfort notes and enquiry details from LivMedic.`;
+  const detailDescription = `${currentProduct.name} by LivMedic. Explore product information, comfort notes, general use guidance and what to check before ordering. Contact our team for availability and delivery.`;
+  const canonical = document.createElement("link");
+  canonical.rel = "canonical";
+  canonical.href = `https://livmedic.in/product.html?id=${encodeURIComponent(currentProduct.id)}`;
+  document.head.append(canonical);
+  document.querySelector('meta[name="description"]').content = detailDescription;
+  document.querySelector('meta[property="og:title"]').content = `${currentProduct.name} | LivMedic - Healthcare`;
+  document.querySelector('meta[property="og:description"]').content = detailDescription;
+  document.querySelector('meta[property="og:url"]').content = canonical.href;
+  document.querySelector('meta[property="og:image"]').content = `https://livmedic.in/assets/product-images/${currentProduct.id}.jpg`;
+  document.querySelector('meta[name="twitter:title"]').content = `${currentProduct.name} | LivMedic - Healthcare`;
+  document.querySelector('meta[name="twitter:description"]').content = detailDescription;
+  document.querySelector('meta[name="twitter:image"]').content = `https://livmedic.in/assets/product-images/${currentProduct.id}.jpg`;
   const subject = encodeURIComponent(`Product enquiry: ${currentProduct.name}`);
   const related = productCatalog.filter(item => item.id !== currentProduct.id && item.category === currentProduct.category).slice(0,3);
   detailRoot.innerHTML = `

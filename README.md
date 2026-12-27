@@ -13,6 +13,7 @@ Static, responsive product catalogue and enquiry website for LivMedic. It introd
 - [Run locally](#run-locally)
 - [Update the site](#update-the-site)
 - [Contact and delivery information](#contact-and-delivery-information)
+- [Search visibility and indexing](#search-visibility-and-indexing)
 - [Current scope](#current-scope)
 
 ## Project overview
@@ -102,7 +103,7 @@ For a valid product ID, the page shows a breadcrumb, product category and summar
 
 - `assets/livmedic-logo.png` — supplied LivMedic logo used in the header and footer.
 - `assets/favicon.png` — square favicon made from the same logo; linked from both HTML pages.
-- `assets/baby-diaper-hero.jpg` — supplied hero image displayed on the homepage.
+- `assets/livmedic-care-hero.jpeg` — supplied 16:9 healthcare range artwork displayed in the homepage hero with its full image visible.
 - `assets/product-images/*.jpg` — product imagery, named to match catalogue IDs.
 
 To add or replace product imagery, keep the filename aligned with the product ID (for example, `baby-diapers.jpg`) and keep the image in `assets/product-images/`. `productImage()` in `product-data.js` builds these paths automatically.
@@ -162,6 +163,18 @@ The site currently presents service coverage in Prayagraj, Pratapgarh, Sultanpur
 - Phone: [+91 96289 76128](tel:+919628976128)
 - Email: [Services@livmedic.in](mailto:Services@livmedic.in)
 
+## Search visibility and indexing
+
+The production hostname configured in the SEO metadata is `https://livmedic.in/`.
+
+- `index.html` has the homepage title, description, canonical URL, social preview metadata, and Organization/WebSite structured data.
+- `product.html` has general product metadata. `product-page.js` updates the title, description, canonical URL, and social preview for each product ID.
+- `robots.txt` allows crawlers and points to `sitemap.xml`.
+- `sitemap.xml` lists the homepage and all 20 product URLs.
+- Both pages link to the LivMedic favicon.
+
+After publishing updates, confirm that `https://livmedic.in/robots.txt` and `https://livmedic.in/sitemap.xml` are publicly reachable and that the sitemap URLs load without a sign-in or redirect loop. In Google Search Console, verify the domain property, submit `https://livmedic.in/sitemap.xml`, and use URL Inspection to request indexing for the homepage and important product pages. Search Console verification and indexing requests require access to the domain/hosting account and are not performed by this static site code. Google controls crawling and search display; a sitemap or indexing request does not guarantee a result or ranking.
+
 ## Current scope
 
 This is a catalogue and enquiry website. It does not currently provide a cart, online checkout, payment processing, inventory lookup, account system, order tracking, or automated delivery quotations. Availability and delivery details are confirmed by the LivMedic team. Product information is general and should not be treated as a substitute for product-label instructions or professional medical advice.
@@ -176,6 +189,8 @@ livmedic/
 ├── product-research.js      # Product checks and care-reference links
 ├── script.js                # Homepage filters, search, ticker, and navigation
 ├── product-page.js          # Product detail page rendering
+├── robots.txt               # Crawler access and sitemap location
+├── sitemap.xml              # Homepage and product URLs for discovery
 ├── styles.css               # Base and homepage styles
 ├── brand-refresh.css        # Brand refinements
 ├── footer-alignment.css     # Footer alignment refinements
@@ -185,6 +200,6 @@ livmedic/
 └── assets/
     ├── favicon.png
     ├── livmedic-logo.png
-    ├── baby-diaper-hero.jpg
+    ├── livmedic-care-hero.jpeg
     └── product-images/      # One image per catalogue product ID
 ```

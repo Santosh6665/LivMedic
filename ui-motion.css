@@ -68,3 +68,21 @@
   .ticker-item:before{animation:none!important}
   .ticker-group[aria-hidden="true"]{display:none}
 }
+
+/* The supplied hero artwork is a complete 16:9 composition; keep every edge visible. */
+.hero{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}
+.hero-visual{width:100%;height:auto;min-height:0;transform:none;margin:0;padding:20px 16px 38px;place-items:center;isolation:isolate}
+.hero-visual .visual-glow{z-index:-1;width:min(90%,530px);height:min(90%,390px);background:radial-gradient(ellipse,#d9f2e2 0,#e8f3f5 47%,transparent 76%)}
+.hero-visual .visual-orbit{z-index:2;border-width:1px;border-color:#168a6b80;opacity:.72;filter:drop-shadow(0 0 3px #36ba8a38);pointer-events:none;mix-blend-mode:multiply}
+.hero-visual .orbit-one{width:min(96%,680px);height:62%;border-color:#138c6480}
+.hero-visual .orbit-two{width:min(84%,590px);height:78%;border-color:#176f9b72}
+.hero-visual .visual-photo{position:relative;z-index:1;width:min(100%,680px);height:auto;aspect-ratio:16/9;overflow:visible;border:1px solid #b9d1db;border-radius:12px;background:#fff;box-shadow:0 23px 50px #123e5a24,0 5px 12px #123e5a12;transform-style:preserve-3d;animation:heroPhotoDrift 7s ease-in-out infinite}
+.hero-visual .visual-photo:before{content:"";position:absolute;z-index:-1;inset:7px -7px -7px 7px;border:1px solid #4b9d725c;border-radius:13px;background:linear-gradient(135deg,#eaf7ef,#d9e9f2);box-shadow:0 16px 28px #153f5a20;transform:translateZ(-10px)}
+.hero-visual .visual-photo:after{content:"";position:absolute;z-index:2;inset:1px;border:1px solid #ffffffb8;border-radius:10px;background:linear-gradient(140deg,#ffffff24,transparent 31%);pointer-events:none}
+.hero-visual .visual-photo img{position:relative;z-index:1;display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;padding:0;border-radius:10px;transform:none}
+.hero-visual .float-card-top{z-index:3;top:-3px;right:-2px}
+.hero-visual .float-card-bottom{z-index:3;left:-2px;bottom:15px}
+.hero-visual .visual-caption{z-index:2;bottom:8px;color:#527388}
+@media(max-width:900px){.hero-visual .visual-photo{width:min(100%,560px)}}
+@media(max-width:620px){.hero{grid-template-columns:1fr}.hero-visual{min-height:0;height:auto;margin:18px 0 0;padding:18px 13px 40px}.hero-visual .visual-photo{width:100%;max-width:560px}.hero-visual .float-card{padding:8px 9px;gap:7px}.hero-visual .float-card-top{top:-3px;right:-2px}.hero-visual .float-card-bottom{bottom:13px;left:-2px}.hero-visual .visual-caption{font-size:7px;bottom:5px}}
+@media(max-width:380px){.hero-visual{min-height:0;padding-left:10px;padding-right:10px}.hero-visual .visual-photo{width:100%}.hero-visual .float-card-top{right:-4px}.hero-visual .float-card-bottom{left:-4px}}
