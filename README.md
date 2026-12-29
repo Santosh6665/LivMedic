@@ -107,8 +107,11 @@ For a valid product ID, the page shows a breadcrumb, product category and summar
 - `assets/favicon.png` — square favicon made from the same logo; linked from both HTML pages.
 - `assets/livmedic-care-hero.jpeg` — supplied 16:9 healthcare range artwork displayed in the homepage hero with its full image visible.
 - `assets/product-images/*.jpg` — product imagery, named to match catalogue IDs.
+- `assets/product-gallery/<id>-01.jpg` through `<id>-04.jpg` — four illustrated product views for each detail page, including a handling or use example.
 
 To add or replace product imagery, keep the filename aligned with the product ID (for example, `baby-diapers.jpg`) and keep the image in `assets/product-images/`. `productImage()` in `product-data.js` builds these paths automatically.
+
+The detail gallery uses the catalogue image plus four additional views. Edit the view titles and descriptions in `product-gallery.js` and keep the four matching images in `assets/product-gallery/`. The gallery supports thumbnail selection, an enlarged viewer, and keyboard navigation.
 
 ## Responsive design and motion
 
@@ -122,6 +125,7 @@ Responsive layout rules are distributed through the CSS files below. The CSS inc
 | `ui-rhythm.css` | Spacing, section balance, delivery diagram layout, and responsive refinements. |
 | `ui-motion.css` | Ticker and decorative motion, including reduced-motion handling. |
 | `product-detail.css` | Product detail page layout and its responsive rules. |
+| `product-gallery.css` | Responsive image gallery, enlarged viewer, and visual guide cards. |
 
 Both pages load the stylesheets in their HTML `<head>`. When adjusting visual styles, check the relevant page at desktop, tablet, and narrow mobile widths because later stylesheets may override earlier ones.
 
@@ -193,6 +197,7 @@ livmedic/
 ├── product-research.js      # Product checks and care-reference links
 ├── script.js                # Homepage filters, search, ticker, and navigation
 ├── product-page.js          # Product detail page rendering
+├── product-gallery.js       # Product view captions and gallery controls
 ├── robots.txt               # Crawler access and sitemap location
 ├── sitemap.xml              # Homepage and product URLs for discovery
 ├── styles.css               # Base and homepage styles
@@ -201,9 +206,11 @@ livmedic/
 ├── ui-rhythm.css            # Layout rhythm, map, and responsive refinements
 ├── ui-motion.css            # Motion and reduced-motion styles
 ├── product-detail.css       # Product detail styles
+├── product-gallery.css      # Gallery and visual guide styles
 └── assets/
     ├── favicon.png
     ├── livmedic-logo.png
     ├── livmedic-care-hero.jpeg
-    └── product-images/      # One image per catalogue product ID
+    ├── product-images/      # One image per catalogue product ID
+    └── product-gallery/     # Four additional views per product ID
 ```

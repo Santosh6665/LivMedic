@@ -36,6 +36,12 @@ document.querySelectorAll(".filter-chip").forEach(button => {
     renderProducts();
   });
 });
+document.querySelectorAll("[data-category]").forEach(link => {
+  link.addEventListener("click", () => {
+    search.value = "";
+    document.querySelector(`.filter-chip[data-filter="${link.dataset.category}"]`)?.click();
+  });
+});
 search.addEventListener("input", renderProducts);
 document.querySelector(".reset-filter").addEventListener("click", () => {
   activeFilter = "All";
